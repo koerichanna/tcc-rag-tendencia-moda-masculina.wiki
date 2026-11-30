@@ -42,7 +42,7 @@ O risco de cada tendência vem de regras fixas sobre o Google Trends:
 
 | Risco | Regra |
 | :--- | :--- |
-| **Alto** | interesse caiu 15% ou mais em 12 meses (ou não há volume de busca) |
+| **Alto** | interesse caiu 15% ou mais em 12 meses (ou a maioria das semanas recentes não teve nenhuma busca) |
 | **Baixo** | interesse subiu 10% ou mais em 12 meses, com baixa volatilidade |
 | **Moderado** | demais casos |
 
@@ -113,6 +113,10 @@ flowchart LR
 
 | Página | Descrição |
 | :--- | :--- |
+| [Requisitos](Requisitos) | Perfis, requisitos funcionais e não funcionais, regras de negócio e fora do escopo |
+| [Histórias de Usuário](Historias-de-Usuario) | Histórias com critérios de aceite, ligadas aos requisitos |
+| [Casos de Uso](Casos-de-Uso) | Atores, diagrama e fluxos principais e alternativos |
+| [Design System](Design-System) | Cores, tipografia, botões, componentes e telas |
 | [Arquitetura](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/WIKI_ARQUITETURA.md) | Modelo C4 (contexto, containers e componentes) e pipeline do RAG |
 | [Modelo de Dados](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/WIKI_ARQUITETURA.md#3-modelo-de-dados-relacional-der) | Diagrama entidade-relacionamento das tabelas |
 | [Motor de Regras](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#como-a-recomendação-é-montada) | Passo a passo de como a recomendação é montada |
