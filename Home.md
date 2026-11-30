@@ -1,175 +1,130 @@
-# Arquitetura do Projeto Moda
+# Moda Inteligente
 
-**Projeto:** Sistema RAG para Apoio à Tomada de Decisão no Varejo de Moda Masculina  
-**Autora:** Anna Koerich  
-**Instituição:** Centro Universitário Católica de Santa Catarina (Católica SC)  
-**Linha de Projeto:** Inteligência Artificial (IA)  
-**Semestre:** 2026/2 — 8º Período  
+**RAG para decisões de compra no varejo de moda masculina**
 
----
-
-## 1. Visão Geral do Sistema
-
-Pequenas lojas de moda masculina costumam comprar "no feeling" e acabam com estoque parado. O Projeto Moda usa **RAG (Retrieval-Augmented Generation)**: busca as tendências de mercado mais parecidas com a pergunta do lojista, cruza com o estoque da loja e devolve uma recomendação com justificativa e fontes.
-
----
-
-## 2. Modelo C4 de Arquitetura
-
-### 2.1 Nível 1: Diagrama de Contexto
-Apresenta os usuários do sistema, os limites da solução e suas integrações com o mundo externo.
-
-```mermaid
-flowchart TD
-    User["Lojista / Gestor de Compras<br/>(Pequeno Varejista de Moda Masculina)"]
-    System["Sistema RAG Moda Masculina<br/>[Software System]<br/>Plataforma inteligente de análise de tendências e recomendação de compras"]
-    Gemini["Google Gemini AI API<br/>[External System]<br/>Modelos LLM para síntese explicável e briefing executivo"]
-    MarketData["Bases de Mercado & Redes<br/>[External Data Source]<br/>WGSN, Pitti Uomo, TikTok Trends, Google Trends"]
-
-    User -->|"Consulta tendências, analisa estoque e solicita recomendações"| System
-    System -->|"Envia contexto de mercado e prompt estruturado"| Gemini
-    Gemini -->|"Retorna diagnóstico mercadológico em formato JSON"| System
-    MarketData -.->|"Relatórios e evidências para indexação vetorial"| System
-```
+| | |
+| :--- | :--- |
+| **Autora** | Anna Cristina Koerich ([anna.koerich@catolicasc.edu.br](mailto:anna.koerich@catolicasc.edu.br)) |
+| **Instituição** | Centro Universitário Católica de Santa Catarina (Católica SC) |
+| **Curso** | Bacharelado em Engenharia de Software, 8º período, 2026/2 |
+| **Linha de projeto** | Inteligência Artificial |
+| **Sistema em produção** | https://tcc-moda-koerich.canadacentral.cloudapp.azure.com |
+| **Homologação** | https://staging.52-139-37-198.sslip.io |
+| **Repositório** | https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina |
+| **Acesso para avaliação** | ver [README, seção "Acesso para avaliação"](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#acesso-para-avaliação) |
 
 ---
 
-### 2.2 Nível 2: Diagrama de Containers
-Decompõe o sistema em suas unidades de execução e armazenamento independentes.
+## O problema
 
-```mermaid
-flowchart TD
-    subgraph ClientApp ["Navegador do Lojista"]
-        SPA["Frontend SPA<br/>[React 19 + Vite + Nginx]<br/>Interface de usuário com dashboard de KPIs, assistente RAG e controle de estoque"]
-    end
+Pequenas lojas de moda masculina costumam decidir compras pela intuição. O resultado é estoque
+parado e capital imobilizado em peças que já perderam procura. Relatórios profissionais de
+tendência são caros e não conversam com o estoque de cada loja.
 
-    subgraph CloudServer ["Servidor de Aplicação (Docker / Nuvem)"]
-        API["Backend REST API<br/>[FastAPI / Python 3.11]<br/>Rotas CRUD, medição de latência e chamada ao motor RAG"]
-        RAGCore["Motor RAG & Explicabilidade<br/>[LangChain Core]<br/>Recuperador de similaridade, cruzamento de regras de estoque e sintetizador de resposta"]
-    end
+## A solução
 
-    subgraph DataStorage ["Camada de Dados Persistentes"]
-        Postgres[("PostgreSQL 16<br/>[Banco Relacional]<br/>Armazena produtos, categorias, níveis de estoque e histórico de recomendações")]
-        Chroma[("ChromaDB Persistente<br/>[Banco Vetorial]<br/>Coleção 'tendencias_moda' com embeddings semânticos e metadados de mercado")]
-    end
+Um assistente que responde perguntas de compra, como *"vale repor camisa de linho?"*, cruzando
+tendências de busca reais com o estoque da loja e explicando o motivo da recomendação.
 
-    SPA -->|"Requisições HTTP / JSON (Porta 8000)"| API
-    API -->|"Invoca pipeline de recuperação e síntese"| RAGCore
-    API -->|"Consultas e persistência via SQLAlchemy ORM"| Postgres
-    RAGCore -->|"Busca por similaridade semântica (Top-K)"| Chroma
-    RAGCore -->|"Recupera dados de estoque do produto alvo"| Postgres
-```
+O sistema usa **RAG (Retrieval-Augmented Generation)**: antes de o modelo de linguagem responder,
+uma busca recupera as tendências mais parecidas com a pergunta numa base calibrada com dados do
+**Google Trends**. A resposta sai sempre no mesmo formato:
+
+| Campo | O que traz |
+| :--- | :--- |
+| Diagnóstico | o que os dados de busca mostram sobre a peça |
+| Ação recomendada | reforçar, repor com moderação, manter, testar lote, reduzir, evitar... |
+| Nível de risco | Alto, Moderado ou Baixo, calculado pelos dados (não pelo LLM) |
+| Justificativa | por que essa ação, considerando tendência e estoque |
+| Fontes | as tendências usadas para responder |
+
+O risco de cada tendência vem de regras fixas sobre o Google Trends:
+
+| Risco | Regra |
+| :--- | :--- |
+| **Alto** | interesse caiu 15% ou mais em 12 meses (ou não há volume de busca) |
+| **Baixo** | interesse subiu 10% ou mais em 12 meses, com baixa volatilidade |
+| **Moderado** | demais casos |
+
+Se o LLM contradisser o risco calculado (por exemplo, recomendar compra com risco Alto), uma
+checagem de coerência corrige a resposta. Sem chave do Gemini, ou se a API falhar, regras locais
+montam a recomendação.
 
 ---
 
-### 2.3 Nível 3: Diagrama de Componentes (Backend FastAPI)
-Detalha a organização interna dos módulos da API.
+## Fluxos de negócio
+
+### 1. Consulta de compra (fluxo principal)
 
 ```mermaid
 flowchart LR
-    Router["main.py<br/>(Rotas REST, CORS & Middleware de Latência)"]
-    DBLayer["database.py & models.py<br/>(Mapeamento Objeto-Relacional SQLAlchemy)"]
-    Schemas["schemas.py<br/>(Validação Pydantic v2 dos contratos JSON)"]
-    RAGEngine["rag_engine.py<br/>(Orquestrador RAG, Fallback Heurístico e Integração LLM)"]
-    VectorDB["vector_db.py<br/>(Cliente ChromaDB e busca por similaridade)"]
-
-    Router --> Schemas
-    Router --> DBLayer
-    Router --> RAGEngine
-    RAGEngine --> VectorDB
-    RAGEngine --> DBLayer
+    A[Lojista faz uma pergunta<br/>e escolhe um produto] --> B[Busca híbrida<br/>vetorial + BM25<br/>top-3 tendências]
+    B --> C[Lê o estoque<br/>do produto]
+    C --> D[Gemini gera<br/>a recomendação]
+    D --> E[Checagem de<br/>coerência com o risco]
+    E --> F[Recomendação com ação,<br/>risco, justificativa e fontes]
+    F --> G[(Histórico de<br/>recomendações)]
 ```
 
----
-
-## 3. Modelo de Dados Relacional (DER)
+### 2. Atualização semanal das tendências
 
 ```mermaid
-erDiagram
-    PRODUTOS ||--o{ RECOMENDACOES : "gera"
-    
-    PRODUTOS {
-        int id PK
-        string nome
-        string categoria
-        float preco_medio
-        float custo_aquisicao
-        int quantidade_estoque
-        int estoque_minimo
-        float tendencia_score
-        datetime data_atualizacao
-    }
-
-    TENDENCIAS {
-        int id PK
-        string termo
-        string categoria
-        float score_relevancia
-        string sazonalidade
-        string nivel_risco
-        text descricao
-        string fonte
-        datetime data_registro
-    }
-
-    RECOMENDACOES {
-        int id PK
-        int produto_id FK
-        string titulo
-        string categoria
-        string acao_sugerida
-        text justificativa
-        string nivel_prioridade
-        datetime data_criacao
-    }
+flowchart LR
+    A[Toda segunda, 06h<br/>GitHub Actions] --> B[Coleta o interesse de busca<br/>no Brasil, 53 termos, 5 anos]
+    B --> C[Pré-processamento:<br/>variação, volatilidade<br/>e sazonalidade]
+    C --> D[Score e risco<br/>de cada tendência]
+    D --> E[CI + deploy<br/>em homologação]
+    E --> F[Produção após<br/>merge na main]
 ```
+
+### 3. Demais fluxos
+
+| Fluxo | Quem | O que acontece |
+| :--- | :--- | :--- |
+| Cadastro de produto | Lojista | O produto entra no estoque e é vinculado automaticamente à tendência mais parecida da mesma categoria, que define o score dele. |
+| Análise de produto | Lojista | A IA avalia um produto específico do estoque frente à tendência vinculada. |
+| Painel e briefing | Lojista | KPIs de estoque e tendências, e um briefing executivo gerado pela IA. |
+| Descoberta de tendências | Lojista | A IA sugere novas tendências para um tema. Elas ficam marcadas como "Sugestão de LLM (não verificada)", aparecem com aviso na tela e não são usadas para vincular produtos. |
+| Gestão de acesso | Administrador | Cadastra usuários, define perfis (`usuario` ou `admin`), desativa contas e redefine senhas. |
 
 ---
 
-## 4. Pipeline de Inteligência Artificial & RAG
+## Stack
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Lojista
-    participant UI as Frontend React
-    participant API as FastAPI REST
-    participant Chroma as ChromaDB Vetorial
-    participant PG as PostgreSQL
-    participant LLM as Google Gemini / Heurística
-
-    Lojista->>UI: Digita dúvida (ex.: "Vale a pena comprar camisas de linho?")
-    UI->>API: POST /rag/consultar { pergunta, produto_id }
-    API->>Chroma: buscar_tendencias_similares(query, n_results=3)
-    Chroma-->>API: Retorna top-3 documentos com metadados (score, fonte, sazonalidade)
-    opt Produto informado
-        API->>PG: Consulta estoque atual vs. estoque mínimo do produto
-        PG-->>API: Retorna dados estruturados de estoque
-    end
-    API->>LLM: Injeta documentos recuperados + estoque + prompt explicável
-    LLM-->>API: Retorna diagnóstico, ação recomendada, nível de risco e justificativa
-    API->>PG: Salva registro na tabela 'recomendacoes'
-    API-->>UI: Retorna JSON estruturado e cabeçalho X-Response-Time-Ms
-    UI-->>Lojista: Exibe cards visuais com cores de risco e justificativa fundamentada
-```
+| Camada | Tecnologia | Uso no projeto |
+| :--- | :--- | :--- |
+| Frontend | React 19, Vite, lucide-react | Interface do painel, consultor RAG, produtos, tendências e usuários |
+| Servidor web | Nginx | Serve o frontend em produção |
+| Backend / API | FastAPI (Python 3.11), Pydantic, SQLAlchemy | Rotas REST, validação e acesso a dados |
+| IA generativa | Google Gemini via LangChain | Gera diagnóstico, ação e justificativa |
+| Recuperação | `paraphrase-multilingual-MiniLM-L12-v2` (ONNX), BM25, Reciprocal Rank Fusion | Busca híbrida das tendências mais parecidas com a pergunta |
+| Banco vetorial | ChromaDB | Embeddings das tendências |
+| Banco relacional | PostgreSQL 16, Alembic | Produtos, tendências, recomendações e usuários; migrations versionadas |
+| Dados | Google Trends (pytrends) | Coleta semanal do interesse de busca no Brasil |
+| Segurança | JWT, bcrypt, slowapi, CORS, Caddy | Login com perfis, senhas com hash, limite de requisições, HTTPS |
+| Infraestrutura | Docker Compose, Azure VM, GitHub Container Registry | Produção e homologação separadas na mesma VM |
+| CI/CD | GitHub Actions | Lint, testes, análise estática, imagens e deploy sem SSH |
+| Qualidade | Ruff, Oxlint, Pytest, Playwright, SonarCloud | Lint, testes automatizados e de interface, análise estática |
+| Observabilidade | Prometheus, Grafana | Métricas da API, painéis e alertas |
 
 ---
 
-## 5. Núcleo Comum de Engenharia
+## Navegação
 
-Requisitos do [Portfólio Directions](https://github.com/CatolicaSC-Portfolio/The-Portfolio-Playbook/blob/main/directions/portfolio-directions-GERAL.md):
-
-| Requisito | Como está no projeto |
+| Página | Descrição |
 | :--- | :--- |
-| Wiki | Este conteúdo, publicado na Wiki do GitHub do repositório. |
-| CI/CD | `.github/workflows/ci.yml`: Ruff, Pytest (com PostgreSQL), lint/build do frontend, SonarCloud, imagens no GHCR e deploy na Azure. |
-| Análise estática e segurança | Ruff e Oxlint no pipeline; SonarCloud (`sonar-project.properties`). |
-| Observabilidade | Middleware que mede o tempo de cada requisição (`X-Response-Time-Ms`) e registra em log as rotas de IA; endpoint `/health` usado pelo healthcheck do Docker. |
-| Ambientes | Desenvolvimento local (`docker-compose.yml`), homologação (`develop`) e produção (`main`) na VM, ver [ADR 001](adr-001-hospedagem-nuvem.md). |
-
----
-
-## 6. Execução
-
-Ver [README](../README.md#rodando-localmente) para rodar localmente e o
-[ADR 001](adr-001-hospedagem-nuvem.md) para o deploy.
+| [Arquitetura](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/WIKI_ARQUITETURA.md) | Modelo C4 (contexto, containers e componentes) e pipeline do RAG |
+| [Modelo de Dados](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/WIKI_ARQUITETURA.md#3-modelo-de-dados-relacional-der) | Diagrama entidade-relacionamento das tabelas |
+| [Motor de Regras](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#como-a-recomendação-é-montada) | Passo a passo de como a recomendação é montada |
+| [API](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/main.py) | Rotas da API (Swagger em `http://localhost:8000/docs` ao rodar localmente) |
+| [Base de Tendências](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/data/README.md) | Origem e estrutura dos dados do Google Trends |
+| [Avaliação do RAG](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/avaliacao_rag.md) | 105 perguntas, métricas de recuperação e comparação com e sem RAG |
+| [Limitações](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/limitacoes.md) | Limitações conhecidas e como foram tratadas |
+| [Segurança e LGPD](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/conformidade_lgpd_etica.md) | LGPD, ética, vieses e uso de IA no desenvolvimento |
+| [Login e Usuários](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#login-e-usuários) | Perfis de acesso, JWT e gestão de usuários |
+| [Decisões Técnicas](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/adr-001-hospedagem-nuvem.md) | ADR 001: hospedagem em nuvem e deploy |
+| [Como Rodar](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#rodando-localmente) | Ambiente local com Python e Node, ou tudo com Docker |
+| [Deploy](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#deploy) | Azure VM, GHCR e GitHub Actions |
+| [Backup e Restauração](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#backup-e-restauração) | Backup diário do PostgreSQL e como restaurar |
+| [Qualidade e Testes](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#testes) | Testes automatizados, de interface e lint |
+| [Observabilidade](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/observabilidade.md) | Métricas, painéis do Grafana e alertas |
