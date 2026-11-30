@@ -1,0 +1,1 @@
+Moda Inteligente · Portfólio de Engenharia de Software · Católica SC · Anna Koerich · [Repositório](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina)
