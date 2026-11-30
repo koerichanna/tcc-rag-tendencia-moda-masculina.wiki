@@ -117,6 +117,7 @@ flowchart LR
 | [Histórias de Usuário](Historias-de-Usuario) | Histórias com critérios de aceite, ligadas aos requisitos |
 | [Casos de Uso](Casos-de-Uso) | Atores, diagrama e fluxos principais e alternativos |
 | [Design System](Design-System) | Cores, tipografia, botões, componentes e telas |
+| [Rastreabilidade RFC](Rastreabilidade-RFC) | O que a proposta (RFC) previa, o que foi implementado e o que mudou |
 | [Arquitetura](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/WIKI_ARQUITETURA.md) | Modelo C4 (contexto, containers e componentes) e pipeline do RAG |
 | [Modelo de Dados](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/WIKI_ARQUITETURA.md#3-modelo-de-dados-relacional-der) | Diagrama entidade-relacionamento das tabelas |
 | [Motor de Regras](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#como-a-recomendação-é-montada) | Passo a passo de como a recomendação é montada |

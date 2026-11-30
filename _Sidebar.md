@@ -5,6 +5,7 @@
 - [Histórias de Usuário](Historias-de-Usuario)
 - [Casos de Uso](Casos-de-Uso)
 - [Design System](Design-System)
+- [Rastreabilidade RFC](Rastreabilidade-RFC)
 
 **Arquitetura e IA**
 - [Arquitetura](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/WIKI_ARQUITETURA.md)
