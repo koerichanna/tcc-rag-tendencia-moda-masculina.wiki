@@ -1,8 +1,9 @@
 # Rastreabilidade RFC
 
-Esta página liga o que foi proposto na RFC, *"Arquitetura baseada em Retrieval-Augmented
-Generation para análise de tendências e geração de recomendações no varejo de moda masculina"*
-(Proposta de Portfólio, PAC VII, 2026/1), ao que está implementado na branch `main`.
+Esta página liga o que foi proposto na [RFC](https://github.com/annakoerich/Relatorio_Final_PAC-VII_2026-1),
+*"Arquitetura baseada em Retrieval-Augmented Generation para análise de tendências e geração de
+recomendações no varejo de moda masculina"* (Proposta de Portfólio, PAC VII, 2026/1), ao que está
+implementado na branch `main`.
 
 **Legenda:** ✅ implementado como proposto · 🟡 implementado com mudança ou em parte · ❌ não implementado
 
@@ -93,6 +94,6 @@ interpretáveis (seção 1, Hipótese).
 | Proposta na RFC | Como ficou | Registro |
 | :--- | :--- | :--- |
 | Coletar dados de redes sociais, e-commerce, sites e blogs | Coleta só no Google Trends; as descrições das peças são textos sintéticos, com a origem marcada em cada registro | [data/README.md](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/data/README.md): não existe base pública que descreva produtos e tendências de moda masculina em português, e relatórios como os da WGSN são pagos e não podem ser redistribuídos |
-| Estudo de caso com alinhamentos periódicos com o proprietário da loja | A avaliação foi feita pela autora, com um conjunto de 105 perguntas | [Limitações](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/limitacoes.md), item 3 |
+| Estudo de caso numa loja de moda masculina: conversas iniciais com o proprietário para levantar requisitos, alinhamentos periódicos e validação dos resultados | As conversas iniciais estão descritas na RFC (seção 3, Metodologia). Os alinhamentos periódicos e a validação com o lojista não foram feitos; a avaliação foi feita pela autora, com um conjunto de 105 perguntas | [Limitações](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/limitacoes.md), item 3 |
 | Integração com e-commerce | Estoque cadastrado no próprio sistema | [Requisitos](Requisitos), Fora do escopo |
 | Busca semântica (vetorial) | Busca híbrida: vetorial + BM25, combinadas por Reciprocal Rank Fusion | [Avaliação do RAG](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/avaliacao_rag.md): a híbrida teve o melhor hit@3 e o melhor resultado nas paráfrases |

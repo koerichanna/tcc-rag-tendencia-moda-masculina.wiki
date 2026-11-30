@@ -11,6 +11,7 @@
 | **Sistema em produção** | https://tcc-moda-koerich.canadacentral.cloudapp.azure.com |
 | **Homologação** | https://staging.52-139-37-198.sslip.io |
 | **Repositório** | https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina |
+| **Proposta original (RFC)** | https://github.com/annakoerich/Relatorio_Final_PAC-VII_2026-1 |
 | **Acesso para avaliação** | ver [README, seção "Acesso para avaliação"](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#acesso-para-avaliação) |
 
 ---
