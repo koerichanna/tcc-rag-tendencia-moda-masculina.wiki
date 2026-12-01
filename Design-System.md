@@ -1,6 +1,6 @@
 # Design System
 
-Padrões visuais do frontend (`frontend/src/index.css` e `frontend/src/App.css`). A interface é em
+Padrões visuais do frontend (`apps/frontend/src/index.css` e `apps/frontend/src/App.css`). A interface é em
 React 19 com CSS próprio, sem biblioteca de componentes; os ícones são do **lucide-react**.
 
 ## Princípios
@@ -87,6 +87,8 @@ Cartões usam fundo branco, borda `--border` e sombra leve (`0 1px 3px rgba(0,0,
 Botões desabilitados ficam com opacidade reduzida e cursor de bloqueio.
 
 ## Componentes
+
+Os caminhos da tabela são relativos a `apps/frontend/src/`.
 
 | Componente | Arquivo | Uso |
 | :--- | :--- | :--- |

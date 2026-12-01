@@ -1,7 +1,8 @@
 # Requisitos
 
 Requisitos do Moda Inteligente como estão implementados no código da branch `main`. A coluna
-**Onde** aponta o arquivo que atende cada um.
+**Onde** aponta o arquivo que atende cada um. Arquivos `.py` e pastas como `pipeline/`, `migrations/`
+e `tests/` ficam em `apps/backend/`; arquivos `.jsx` ficam em `apps/frontend/src/`.
 
 ## Perfis de usuário
 
@@ -66,17 +67,17 @@ e os demais usuários são criados por ele.
 | :--- | :--- | :--- | :--- |
 | RNF01 | Segurança | Senhas com 10 a 72 caracteres, salvas com hash bcrypt. | `auth.py`, `schemas.py` |
 | RNF02 | Segurança | Limite de requisições por IP: 5/min no login, 10/min nas rotas de IA e 3/min na geração de tendências; acima disso a API responde 429. | `limites.py` |
-| RNF03 | Segurança | Acesso só por HTTPS (Caddy), com CORS restrito e segredos em variáveis de ambiente; em produção a API não sobe sem `JWT_SECRET`. | `infra/caddy/`, `main.py`, `auth.py` |
+| RNF03 | Segurança | Acesso só por HTTPS (Caddy), com CORS restrito e segredos em variáveis de ambiente; em produção a API não sobe sem `JWT_SECRET`. | `deploy/caddy/`, `main.py`, `auth.py` |
 | RNF04 | Privacidade | Nenhum dado pessoal de clientes finais é coletado; os únicos dados pessoais são os nomes de usuário do sistema. | [LGPD](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/conformidade_lgpd_etica.md) |
 | RNF05 | Validação | Todas as entradas validadas na API (tamanho de textos, faixas de preço, quantidade e score, categorias fechadas). | `schemas.py` |
 | RNF06 | Explicabilidade | Toda recomendação mostra a justificativa e as tendências usadas como fonte. | `rag_engine.py` |
-| RNF07 | Disponibilidade | Healthcheck em `/health`; alertas quando a API cai, a taxa de erros sobe ou o LLM falha ou fica lento. | `infra/monitoramento/alertas.yml` |
-| RNF08 | Observabilidade | Métricas da API expostas ao Prometheus, painéis no Grafana e tempo de cada requisição no cabeçalho `X-Response-Time-Ms`. | `metricas.py`, `infra/monitoramento/` |
+| RNF07 | Disponibilidade | Healthcheck em `/health`; alertas quando a API cai, a taxa de erros sobe ou o LLM falha ou fica lento. | `observability/alertas.yml` |
+| RNF08 | Observabilidade | Métricas da API expostas ao Prometheus, painéis no Grafana e tempo de cada requisição no cabeçalho `X-Response-Time-Ms`. | `metricas.py`, `observability/` |
 | RNF09 | Manutenibilidade | Schema do banco versionado com Alembic; um teste falha se um model mudar sem migration. | `migrations/`, `tests/test_migrations.py` |
 | RNF10 | Qualidade | Lint (Ruff e Oxlint), testes automatizados, testes de interface (Playwright) e SonarCloud no pipeline. | `.github/workflows/ci.yml` |
 | RNF11 | Qualidade do RAG | A recuperação é avaliada com 105 perguntas; o teste falha se ela piorar. | `tests/test_rag_evaluation.py` |
-| RNF12 | Implantação | Contêineres Docker; homologação (`develop`) e produção (`main`) separadas; deploy automático sem SSH. | `docker-compose.prod.yml`, `deploy/` |
-| RNF13 | Recuperação | Backup diário do PostgreSQL e antes de cada deploy, com 7 dias de retenção. | `deploy/backup.sh` |
+| RNF12 | Implantação | Contêineres Docker; homologação (`develop`) e produção (`main`) separadas; deploy automático sem SSH. | `deploy/docker-compose.prod.yml`, `deploy/scripts/` |
+| RNF13 | Recuperação | Backup diário do PostgreSQL e antes de cada deploy, com 7 dias de retenção. | `deploy/scripts/backup.sh` |
 
 ---
 

@@ -122,13 +122,13 @@ flowchart LR
 | [Arquitetura](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/WIKI_ARQUITETURA.md) | Modelo C4 (contexto, containers e componentes) e pipeline do RAG |
 | [Modelo de Dados](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/WIKI_ARQUITETURA.md#3-modelo-de-dados-relacional-der) | Diagrama entidade-relacionamento das tabelas |
 | [Motor de Regras](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#como-a-recomendação-é-montada) | Passo a passo de como a recomendação é montada |
-| [API](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/main.py) | Rotas da API (Swagger em `http://localhost:8000/docs` ao rodar localmente) |
-| [Base de Tendências](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/data/README.md) | Origem e estrutura dos dados do Google Trends |
+| [API](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/apps/backend/main.py) | Rotas da API (Swagger em `http://localhost:8000/docs` ao rodar localmente) |
+| [Base de Tendências](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/apps/backend/data/README.md) | Origem e estrutura dos dados do Google Trends |
 | [Avaliação do RAG](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/avaliacao_rag.md) | 105 perguntas, métricas de recuperação e comparação com e sem RAG |
 | [Limitações](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/limitacoes.md) | Limitações conhecidas e como foram tratadas |
 | [Segurança e LGPD](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/conformidade_lgpd_etica.md) | LGPD, ética, vieses e uso de IA no desenvolvimento |
 | [Login e Usuários](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#login-e-usuários) | Perfis de acesso, JWT e gestão de usuários |
-| [Decisões Técnicas](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/adr-001-hospedagem-nuvem.md) | ADR 001: hospedagem em nuvem e deploy |
+| [Decisões Técnicas](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/adr/0001-hospedagem-nuvem.md) | ADR 001: hospedagem em nuvem e deploy |
 | [Como Rodar](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#rodando-localmente) | Ambiente local com Python e Node, ou tudo com Docker |
 | [Deploy](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#deploy) | Azure VM, GHCR e GitHub Actions |
 | [Backup e Restauração](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#backup-e-restauração) | Backup diário do PostgreSQL e como restaurar |
