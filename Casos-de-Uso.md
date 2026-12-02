@@ -6,7 +6,7 @@
 | :--- | :--- | :--- |
 | Lojista | Pessoa (perfil `usuario`) | Quem decide as compras da loja |
 | Administrador | Pessoa (perfil `admin`) | Lojista que também gerencia o acesso ao sistema |
-| Agendador | Sistema (GitHub Actions) | Dispara a coleta semanal do Google Trends |
+| Agendador | Sistema (GitHub Actions + VM) | Dispara a coleta semanal do Google Trends, que roda na VM ([ADR 0002](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/adr/0002-coleta-do-google-trends-na-vm.md)) |
 | Google Gemini | Sistema externo | Gera o texto das recomendações, análises e sugestões |
 | Google Trends | Sistema externo | Fonte do interesse de busca |
 
@@ -16,7 +16,7 @@
 flowchart LR
     L([Lojista])
     A([Administrador])
-    S([Agendador<br/>GitHub Actions])
+    S([Agendador<br/>GitHub Actions + VM])
     G[[Google Gemini]]
     T[[Google Trends]]
 
@@ -143,13 +143,13 @@ flowchart LR
 
 | | |
 | :--- | :--- |
-| **Ator** | Agendador (GitHub Actions) |
+| **Ator** | Agendador (GitHub Actions + VM) |
 | **Disparo** | Toda segunda-feira às 06h (horário de Brasília) ou manualmente |
 | **Pós-condições** | Score e risco recalculados e publicados em homologação. |
 
 **Fluxo principal**
 
-1. O agendador coleta no Google Trends o interesse de busca semanal no Brasil dos 53 termos.
+1. O GitHub Actions aciona a VM (`az vm run-command`, sem SSH), que coleta no Google Trends o interesse de busca semanal no Brasil dos 53 termos. A coleta sai da VM porque o Google recusa os IPs dos runners do GitHub.
 2. O pré-processamento calcula variação em 12 meses, volatilidade e sazonalidade.
 3. Score e risco de cada tendência são recalculados.
 4. Os dados atualizados são gravados na branch `develop`.

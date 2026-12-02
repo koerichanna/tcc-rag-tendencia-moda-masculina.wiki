@@ -71,7 +71,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A[Toda segunda, 06h<br/>GitHub Actions] --> B[Coleta o interesse de busca<br/>no Brasil, 53 termos, 5 anos]
+    A[Toda segunda, 06h<br/>GitHub Actions aciona a VM] --> B[VM coleta o interesse de busca<br/>no Brasil, 53 termos, 5 anos]
     B --> C[Pré-processamento:<br/>variação, volatilidade<br/>e sazonalidade]
     C --> D[Score e risco<br/>de cada tendência]
     D --> E[CI + deploy<br/>em homologação]
@@ -128,7 +128,7 @@ flowchart LR
 | [Limitações](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/limitacoes.md) | Limitações conhecidas e como foram tratadas |
 | [Segurança e LGPD](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/conformidade_lgpd_etica.md) | LGPD, ética, vieses e uso de IA no desenvolvimento |
 | [Login e Usuários](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#login-e-usuários) | Perfis de acesso, JWT e gestão de usuários |
-| [Decisões Técnicas](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/blob/main/docs/adr/0001-hospedagem-nuvem.md) | ADR 001: hospedagem em nuvem e deploy |
+| [Decisões Técnicas](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina/tree/main/docs/adr) | ADR 0001: hospedagem em nuvem e deploy · ADR 0002: coleta do Google Trends na VM |
 | [Como Rodar](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#rodando-localmente) | Ambiente local com Python e Node, ou tudo com Docker |
 | [Deploy](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#deploy) | Azure VM, GHCR e GitHub Actions |
 | [Backup e Restauração](https://github.com/koerichanna/tcc-rag-tendencia-moda-masculina#backup-e-restauração) | Backup diário do PostgreSQL e como restaurar |

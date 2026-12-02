@@ -29,7 +29,7 @@ Arquivos `.py` e as pastas `pipeline/`, `tests/` e `data/` citados abaixo ficam 
 | :--- | :---: | :--- |
 | Aplicação web em React | ✅ | React 19 + Vite (`apps/frontend/`), servido por Nginx |
 | API REST em Python com FastAPI | ✅ | `main.py`, `usuarios.py` |
-| Módulo de coleta em Python | ✅ | `pipeline/coleta_trends.py`, agendado toda segunda-feira no GitHub Actions |
+| Módulo de coleta em Python | ✅ | `pipeline/coleta_trends.py`, agendado toda segunda-feira no GitHub Actions e executado na VM (ADR 0002) |
 | PostgreSQL para dados estruturados | ✅ | PostgreSQL 16, schema versionado com Alembic |
 | ChromaDB para documentos e embeddings | ✅ | ChromaDB persistente |
 | LangChain integrado a um LLM | ✅ | LangChain + Google Gemini (OpenAI como alternativa) |
